@@ -1,20 +1,180 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kyoritsten</title>
-    <style>
-        body {
-            margin: 0;
-        }
-
-        h1 {
-            margin: 0;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kyoritsen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF2F6; --panel:#1F3A5F; --panel-ink:#F2F6FB; --surface:#FFFFFF; --ink:#16233A;
+  --muted:#5A6B82; --line:#C9D3DF; --accent:#2F5DFF; --accent-ink:#FFFFFF; --error:#B3261E;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1724; --panel:#14233B; --panel-ink:#EAF0F8; --surface:#18243A; --ink:#E8EEF7;
+    --muted:#93A3BA; --line:#2C3C57; --accent:#6C8CFF; --accent-ink:#0B1220; --error:#FF8A80; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1724; --panel:#14233B; --panel-ink:#EAF0F8; --surface:#18243A; --ink:#E8EEF7;
+  --muted:#93A3BA; --line:#2C3C57; --accent:#6C8CFF; --accent-ink:#0B1220; --error:#FF8A80; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:"Sora",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+.page{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100vh}
+.brand{background:var(--panel);color:var(--panel-ink);padding:clamp(24px,5vw,64px);display:flex;flex-direction:column;justify-content:space-between}
+h1{margin:0;font-weight:800;font-size:clamp(2.6rem,7vw,5.5rem);letter-spacing:-.04em;line-height:.95;overflow-wrap:anywhere}
+.brand p{margin:0;max-width:30ch;font-size:1.05rem;opacity:.85}
+.side{display:flex;align-items:center;justify-content:center;padding:clamp(20px,4vw,56px)}
+.card{width:100%;max-width:400px}
+.tabs{display:flex;gap:4px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-bottom:28px}
+.tabs button{flex:1;padding:10px;border:0;border-radius:7px;background:transparent;color:var(--muted);font:inherit;font-weight:600;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+h2{margin:0 0 6px;font-size:1.6rem;letter-spacing:-.02em}
+.sub{margin:0 0 24px;color:var(--muted)}
+.field{margin-bottom:18px}
+label{display:block;margin-bottom:6px;font-weight:600;font-size:.9rem}
+.inp{position:relative}
+input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
+input[aria-invalid="true"]{border-color:var(--error)}
+.inp input{padding-right:70px}
+.toggle{position:absolute;right:6px;top:50%;transform:translateY(-50%);padding:6px 10px;border:0;background:transparent;color:var(--accent);font:inherit;font-size:.85rem;font-weight:600;cursor:pointer}
+.err{min-height:1.2em;margin:6px 0 0;color:var(--error);font-size:.85rem}
+.submit{width:100%;padding:13px;border:0;border-radius:8px;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:600;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hidden{display:none}
+.welcome .submit{margin-top:8px}
+@media (max-width:760px){
+  .page{grid-template-columns:1fr}
+  .brand{min-height:200px;gap:20px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
 </head>
 <body>
-    <h1>Kyoritsten</h1>
+<div class="page">
+  <header class="brand">
+    <h1>Kyoritsen</h1>
+    <p>I don't wanna email u don't wry this is js for verification <3</p>
+  </header>
+
+  <main class="side">
+    <div class="card">
+      <section id="auth">
+        <div class="tabs" role="tablist" aria-label="Account">
+          <button type="button" role="tab" id="tab-in" aria-selected="true" aria-controls="form">Sign in</button>
+          <button type="button" role="tab" id="tab-up" aria-selected="false" aria-controls="form">Create account</button>
+        </div>
+
+        <h2 id="title">Sign in</h2>
+        <p class="sub" id="sub">put ur email and a password.</p>
+
+        <form id="form" novalidate>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" aria-describedby="email-err">
+            <p class="err" id="email-err" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="inp">
+              <input id="password" type="password" autocomplete="current-password" aria-describedby="pw-err">
+              <button type="button" class="toggle" id="toggle-pw" aria-pressed="false">Show</button>
+            </div>
+            <p class="err" id="pw-err" role="alert"></p>
+          </div>
+          <div class="field hidden" id="confirm-field">
+            <label for="confirm">Confirm password, i lowk hate confirm passwords</label>
+            <input id="confirm" type="password" autocomplete="new-password" aria-describedby="confirm-err">
+            <p class="err" id="confirm-err" role="alert"></p>
+          </div>
+          <button type="submit" class="submit" id="submit">Sign in</button>
+        </form>
+      </section>
+
+      <section id="welcome" class="welcome hidden" aria-live="polite">
+        <h2>You’re signed in</h2>
+        <p class="sub" id="who"></p>
+        <button type="button" class="submit" id="signout">Sign out</button>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script>
+(function(){
+  var mode = "in";
+  var $ = function(id){ return document.getElementById(id); };
+  var email = $("email"), pw = $("password"), confirmEl = $("confirm");
+
+  function setMode(m){
+    mode = m;
+    var up = m === "up";
+    $("tab-in").setAttribute("aria-selected", String(!up));
+    $("tab-up").setAttribute("aria-selected", String(up));
+    $("title").textContent = up ? "Create account" : "Sign in";
+    $("sub").textContent = up ? "Use an email and a password of at least 8 characters." : "Enter your email and password.";
+    $("submit").textContent = up ? "Create account" : "Sign in";
+    $("confirm-field").classList.toggle("hidden", !up);
+    pw.setAttribute("autocomplete", up ? "new-password" : "current-password");
+    clearErrors();
+  }
+
+  function setErr(input, errId, msg){
+    $(errId).textContent = msg || "";
+    input.setAttribute("aria-invalid", msg ? "true" : "false");
+    return !msg;
+  }
+  function clearErrors(){
+    setErr(email, "email-err", ""); setErr(pw, "pw-err", ""); setErr(confirmEl, "confirm-err", "");
+  }
+
+  $("tab-in").addEventListener("click", function(){ setMode("in"); });
+  $("tab-up").addEventListener("click", function(){ setMode("up"); });
+
+  $("toggle-pw").addEventListener("click", function(){
+    var show = pw.type === "password";
+    pw.type = show ? "text" : "password";
+    this.textContent = show ? "Hide" : "Show";
+    this.setAttribute("aria-pressed", String(show));
+  });
+
+  $("form").addEventListener("submit", function(e){
+    e.preventDefault();
+    var v = email.value.trim();
+    var ok = true;
+    var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    ok = setErr(email, "email-err", v ? (emailOk ? "" : "Enter an email like you@example.com.") : "Enter your email.") && ok;
+
+    var pwMsg = "";
+    if(!pw.value){ pwMsg = "Enter your password."; }
+    else if(mode === "up" && pw.value.length < 8){ pwMsg = "Use at least 8 characters."; }
+    ok = setErr(pw, "pw-err", pwMsg) && ok;
+
+    if(mode === "up"){
+      ok = setErr(confirmEl, "confirm-err", confirmEl.value === pw.value ? "" : "Passwords don’t match.") && ok;
+    }
+    if(!ok){ return; }
+
+    $("who").textContent = (mode === "up" ? "Account created for " : "Signed in as ") + v + ".";
+    $("auth").classList.add("hidden");
+    $("welcome").classList.remove("hidden");
+    $("signout").focus();
+  });
+
+  $("signout").addEventListener("click", function(){
+    $("welcome").classList.add("hidden");
+    $("auth").classList.remove("hidden");
+    pw.value = ""; confirmEl.value = "";
+    setMode("in");
+    email.focus();
+  });
+})();
+</script>
 </body>
 </html>
